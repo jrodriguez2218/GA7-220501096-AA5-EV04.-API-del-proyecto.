@@ -7,6 +7,10 @@ Testing de la API del backend de **FinanzApp** con la herramienta **Postman**.
 - **Aprendiz:** Johan Rodríguez
 - **API probada:** la construida en la evidencia AA5-EV03 (Node.js + Express)
 
+## Video del testing
+
+Video con el testing de la API en Postman: https://youtu.be/7M4mzc9rEv4
+
 ## Contenido del repositorio
 
 | Ruta | Descripción |
