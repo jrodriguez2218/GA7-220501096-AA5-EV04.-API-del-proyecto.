@@ -4,7 +4,11 @@ Testing de la API del backend de **FinanzApp** con la herramienta **Postman**.
 
 - **Programa:** Análisis y Desarrollo de Software (ADSO), SENA
 - **Evidencia:** GA7-220501096-AA5-EV04. API del proyecto
-- **Aprendiz:** Johan Rodríguez
+- **Ficha:** 3186635
+- **Aprendices:**
+  - Johan Camilo Rodríguez Bautista
+  - Juan David Salamanca Cristancho
+  - Santiago Cepeda Fonseca
 - **API probada:** la construida en la evidencia AA5-EV03 (Node.js + Express)
 
 ## Video del testing
