@@ -16,6 +16,7 @@ Testing de la API del backend de **FinanzApp** con la herramienta **Postman**.
 | `postman/FinanzApp_API.postman_collection.json` | Colección de Postman con las peticiones y las pruebas automáticas |
 | `docs/ENDPOINTS.md` | Lista de los endpoints de la API con ejemplos |
 | `docs/Documento_Pruebas_API_FinanzApp.docx` | Documento con las pruebas realizadas |
+| `docs/pantallazos/` | Pantallazos del testing en Postman |
 
 ## Cómo ejecutar la API
 
@@ -61,3 +62,11 @@ La colección también se puede ejecutar desde la terminal con Newman:
 ```bash
 npx newman run postman/FinanzApp_API.postman_collection.json
 ```
+
+## Evidencia del testing
+
+Ejecución de la colección completa con el Collection Runner de Postman (14 pruebas aprobadas, 0 errores):
+
+![Collection Runner](docs/pantallazos/runner_1.png)
+
+![Collection Runner](docs/pantallazos/runner_2.png)
