@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "FinanzApp API - Testing AA5-EV04",
+    "description": "Pruebas de los servicios web del backend de FinanzApp (AA5-EV03). Ejecutar con el servidor encendido: node index.js (http://localhost:3000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "1. Obtener usuarios",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/usuarios"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Código de estado 200', () => pm.response.to.have.status(200));",
+          "pm.test('La respuesta es un arreglo con al menos un usuario', () => {",
+          "    const data = pm.response.json();",
+          "    pm.expect(data).to.be.an('array').that.is.not.empty;",
+          "});",
+          "pm.test('Cada usuario tiene id_usuario, nombre y correo', () => {",
+          "    pm.response.json().forEach(u => pm.expect(u).to.include.keys('id_usuario', 'nombre', 'correo'));",
+          "});",
+          "pm.test('Tiempo de respuesta menor a 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
+        ]}
+      }]
+    },
+    {
+      "name": "2. Registrar transacción (ingreso)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_cuenta\": 101,\n  \"tipo\": \"ingreso\",\n  \"monto\": 150000,\n  \"descripcion\": \"Pago de nómina\"\n}"
+        },
+        "url": "{{baseUrl}}/api/transacciones"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Código de estado 201 (creado)', () => pm.response.to.have.status(201));",
+          "pm.test('Mensaje de éxito', () => pm.expect(pm.response.json().mensaje).to.eql('Transacción registrada con éxito'));",
+          "pm.test('Devuelve un id_transaccion numérico', () => pm.expect(pm.response.json().id_transaccion).to.be.a('number'));",
+          "pm.collectionVariables.set('ultimaTransaccion', pm.response.json().id_transaccion);"
+        ]}
+      }]
+    },
+    {
+      "name": "3. Registrar transacción (gasto)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_cuenta\": 101,\n  \"tipo\": \"gasto\",\n  \"monto\": 35000,\n  \"descripcion\": \"Mercado\"\n}"
+        },
+        "url": "{{baseUrl}}/api/transacciones"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Código de estado 201 (creado)', () => pm.response.to.have.status(201));",
+          "pm.test('El id es consecutivo al de la transacción anterior', () => {",
+          "    const anterior = pm.collectionVariables.get('ultimaTransaccion');",
+          "    pm.expect(pm.response.json().id_transaccion).to.eql(Number(anterior) + 1);",
+          "});"
+        ]}
+      }]
+    },
+    {
+      "name": "4. Consultar saldo de cuenta existente",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/cuentas/101/saldo"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Código de estado 200', () => pm.response.to.have.status(200));",
+          "pm.test('Devuelve la cuenta 101', () => pm.expect(pm.response.json().id_cuenta).to.eql(101));",
+          "pm.test('El saldo_actual es un número', () => pm.expect(pm.response.json().saldo_actual).to.be.a('number'));"
+        ]}
+      }]
+    },
+    {
+      "name": "5. Consultar saldo de cuenta inexistente",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/cuentas/999/saldo"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Código de estado 404', () => pm.response.to.have.status(404));",
+          "pm.test('Mensaje de cuenta no encontrada', () => pm.expect(pm.response.json().mensaje).to.eql('Cuenta no encontrada'));"
+        ]}
+      }]
+    }
+  ]
+}
